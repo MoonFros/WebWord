@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WebWord — Word Processor</title>
+<meta name="description" content="A free, offline-capable Microsoft Word–style document editor that runs in your browser. Create, format, save, open and export .docx documents.">
+<meta name="theme-color" content="#185abd">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ ICON SPRITE ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"/></symbol>
+    <symbol id="i-cut" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-paste" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></symbol>
+    <symbol id="i-bold" viewBox="0 0 24 24"><path d="M6 4h8a4 4 0 0 1 0 8H6z"/><path d="M6 12h9a4 4 0 0 1 0 8H6z"/></symbol>
+    <symbol id="i-italic" viewBox="0 0 24 24"><line x1="19" y1="4" x2="10" y2="4"/><line x1="14" y1="20" x2="5" y2="20"/><line x1="15" y1="4" x2="9" y2="20"/></symbol>
+    <symbol id="i-underline" viewBox="0 0 24 24"><path d="M6 3v7a6 6 0 0 0 12 0V3"/><line x1="4" y1="21" x2="20" y2="21"/></symbol>
+    <symbol id="i-strike" viewBox="0 0 24 24"><path d="M16 4H9a3 3 0 0 0-2.83 4"/><path d="M14 12a4 4 0 0 1 0 8H6"/><line x1="4" y1="12" x2="20" y2="12"/></symbol>
+    <symbol id="i-sub" viewBox="0 0 24 24"><text x="5" y="15" font-size="13" font-weight="700" fill="currentColor">x</text><text x="15" y="21" font-size="9" font-weight="700" fill="currentColor">2</text></symbol>
+    <symbol id="i-sup" viewBox="0 0 24 24"><text x="5" y="12" font-size="13" font-weight="700" fill="currentColor">x</text><text x="15" y="8" font-size="9" font-weight="700" fill="currentColor">2</text></symbol>
+    <symbol id="i-color" viewBox="0 0 24 24"><text x="12" y="16" font-size="14" font-weight="700" text-anchor="middle" fill="currentColor">A</text><line x1="4" y1="21" x2="20" y2="21" stroke-width="3"/></symbol>
+    <symbol id="i-highlight" viewBox="0 0 24 24"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></symbol>
+    <symbol id="i-clear" viewBox="0 0 24 24"><path d="M4 7V4h16v3"/><path d="M5 20h6"/><path d="M13 4 8 20"/><path d="m15 15 5 5"/><path d="m20 15-5 5"/></symbol>
+    <symbol id="i-case" viewBox="0 0 24 24"><text x="12" y="17" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">Aa</text></symbol>
+    <symbol id="i-align-left" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="19" y2="18"/></symbol>
+    <symbol id="i-align-center" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="6" y1="12" x2="18" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></symbol>
+    <symbol id="i-align-right" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="9" y1="12" x2="21" y2="12"/><line x1="5" y1="18" x2="21" y2="18"/></symbol>
+    <symbol id="i-align-justify" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
+    <symbol id="i-bullet" viewBox="0 0 24 24"><line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/><circle cx="5" cy="6" r="1.1" fill="currentColor"/><circle cx="5" cy="12" r="1.1" fill="currentColor"/><circle cx="5" cy="18" r="1.1" fill="currentColor"/></symbol>
+    <symbol id="i-number" viewBox="0 0 24 24"><line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/><text x="4" y="8" font-size="6.5" fill="currentColor">1</text><text x="4" y="14" font-size="6.5" fill="currentColor">2</text><text x="4" y="20" font-size="6.5" fill="currentColor">3</text></symbol>
+    <symbol id="i-outdent" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="14" y2="12"/><line x1="3" y1="18" x2="17" y2="18"/><path d="m14 9 4 3-4 3"/></symbol>
+    <symbol id="i-indent" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="7" y1="18" x2="21" y2="18"/><path d="m10 9-4 3 4 3"/></symbol>
+    <symbol id="i-spacing" viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/><path d="m8 4-3 3 3 3"/><path d="m16 20 3-3-3-3"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="3" y1="16" x2="21" y2="16"/><line x1="9" y1="4" x2="9" y2="20"/></symbol>
+    <symbol id="i-picture" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5L5 21"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+    <symbol id="i-break" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><path d="m8 9-3 3 3 3"/><path d="m16 15 3-3-3-3"/></symbol>
+    <symbol id="i-rule" viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12" stroke-width="3"/></symbol>
+    <symbol id="i-symbol" viewBox="0 0 24 24"><text x="12" y="17.5" font-size="15" text-anchor="middle" fill="currentColor">Ω</text></symbol>
+    <symbol id="i-find" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></symbol>
+    <symbol id="i-replace" viewBox="0 0 24 24"><path d="M3 6h13"/><path d="m6 3-3 3 3 3"/><path d="M21 18H8"/><path d="m18 15 3 3-3 3"/></symbol>
+    <symbol id="i-speak" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></symbol>
+    <symbol id="i-count" viewBox="0 0 24 24"><text x="12" y="17" font-size="12" font-weight="700" text-anchor="middle" fill="currentColor">123</text></symbol>
+    <symbol id="i-zoom-in" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></symbol>
+    <symbol id="i-zoom-out" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/><line x1="8" y1="11" x2="14" y2="11"/></symbol>
+    <symbol id="i-zoom-100" viewBox="0 0 24 24"><text x="12" y="16" font-size="10" font-weight="700" text-anchor="middle" fill="currentColor">100%</text></symbol>
+    <symbol id="i-width" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="1"/><path d="m7 10-2 2 2 2"/><path d="m17 10 2 2-2 2"/></symbol>
+    <symbol id="i-read" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+    <symbol id="i-ruler" viewBox="0 0 24 24"><rect x="2" y="9" width="20" height="6" rx="1"/><path d="M7 9v3M11 9v3M15 9v3M19 9v3"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></symbol>
+    <symbol id="i-new" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></symbol>
+    <symbol id="i-open" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-export" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><text x="8.6" y="17.5" font-size="8.5" font-weight="700" fill="currentColor">W</text></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="19" cy="12" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-install" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+    <symbol id="i-stats" viewBox="0 0 24 24"><line x1="4" y1="20" x2="20" y2="20"/><path d="M6 20v-6"/><path d="M10 20V10"/><path d="M14 20V6"/><path d="M18 20v-8"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ TITLE BAR ============ -->
+<header class="titlebar">
+  <div class="tb-left">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="#2b7cd3"/><path d="M14 2v6h6" fill="#a5c8f0"/><text x="8.6" y="17.5" font-size="8.5" font-weight="700" fill="#fff">W</text></svg>
+    </div>
+    <div class="doc-title-box">
+      <input id="docTitleInput" type="text" value="Untitled Document" spellcheck="false" aria-label="Document name">
+      <div class="doc-save-row">
+        <span id="saveStatusDot" class="dot saved"></span><span id="saveStatusText">Saved</span>
+      </div>
+    </div>
+  </div>
+  <div class="tb-actions">
+    <button class="tb-btn" id="btnUndoTop" data-cmd="undo" title="Undo (Ctrl+Z)"><svg class="ic"><use href="#i-undo"/></svg></button>
+    <button class="tb-btn" id="btnRedoTop" data-cmd="redo" title="Redo (Ctrl+Y)"><svg class="ic"><use href="#i-redo"/></svg></button>
+    <span class="tb-sep"></span>
+    <button class="tb-btn" id="btnInstall" title="Install WebWord as an app" style="display:none"><svg class="ic"><use href="#i-install"/></svg></button>
+    <button class="tb-btn" id="btnPrintTop" data-cmd="print" title="Print (Ctrl+P)"><svg class="ic"><use href="#i-print"/></svg></button>
+    <button class="tb-btn tb-save" id="btnSaveTop" data-cmd="save" title="Save as Word document (Ctrl+S)"><svg class="ic"><use href="#i-save"/></svg><span>Save</span></button>
+  </div>
+</header>
+
+<div id="offlineBanner" class="offline-banner" hidden>You're offline — WebWord keeps working, and changes are saved on this device.</div>
+
+<!-- ============ TAB BAR + RIBBON ============ -->
+<nav class="tabbar" id="tabBar">
+  <button class="tab" data-tab="file"><span>File</span></button>
+  <button class="tab active" data-tab="home"><span>Home</span></button>
+  <button class="tab" data-tab="insert"><span>Insert</span></button>
+  <button class="tab" data-tab="layout"><span>Layout</span></button>
+  <button class="tab" data-tab="review"><span>Review</span></button>
+  <button class="tab" data-tab="view"><span>View</span></button>
+</nav>
+
+<div class="ribbon" id="ribbon">
+
+  <!-- HOME -->
+  <div class="ribbon-panel active" id="panel-home">
+    <div class="group">
+      <div class="g-row">
+        <button class="rb big" data-cmd="paste" title="Paste (Ctrl+V)"><svg class="ic"><use href="#i-paste"/></svg><span>Paste</span></button>
+        <button class="rb" data-cmd="cut" title="Cut (Ctrl+X)"><svg class="ic"><use href="#i-cut"/></svg></button>
+        <button class="rb" data-cmd="copy" title="Copy (Ctrl+C)"><svg class="ic"><use href="#i-copy"/></svg></button>
+      </div>
+      <div class="g-label">Clipboard</div>
+    </div>
+
+    <div class="group wide">
+      <div class="g-row">
+        <select class="rb-select font" id="fontFamilySel" data-cmd="fontFamily" title="Font"></select>
+        <select class="rb-select size" id="fontSizeSel" data-cmd="fontSize" title="Font size"></select>
+        <button class="rb" data-cmd="growFont" title="Increase font size"><b style="font-size:15px">A+</b></button>
+        <button class="rb" data-cmd="shrinkFont" title="Decrease font size"><b style="font-size:11px">A−</b></button>
+      </div>
+      <div class="g-row">
+        <button class="rb" data-cmd="bold" title="Bold (Ctrl+B)"><svg class="ic"><use href="#i-bold"/></svg></button>
+        <button class="rb" data-cmd="italic" title="Italic (Ctrl+I)"><svg class="ic"><use href="#i-italic"/></svg></button>
+        <button class="rb" data-cmd="underline" title="Underline (Ctrl+U)"><svg class="ic"><use href="#i-underline"/></svg></button>
+        <button class="rb" data-cmd="strike" title="Strikethrough"><svg class="ic"><use href="#i-strike"/></svg></button>
+        <button class="rb" data-cmd="subscript" title="Subscript"><svg class="ic"><use href="#i-sub"/></svg></button>
+        <button class="rb" data-cmd="superscript" title="Superscript"><svg class="ic"><use href="#i-sup"/></svg></button>
+        <button class="rb color-btn" id="btnFontColor" data-pop="popColorFg" title="Font color"><svg class="ic"><use href="#i-color"/></svg><span class="bar" id="fgBar" style="background:#c00000"></span></button>
+        <button class="rb color-btn" id="btnHighlight" data-pop="popColorBg" title="Highlight"><svg class="ic"><use href="#i-highlight"/></svg><span class="bar" id="bgBar" style="background:#ffff00"></span></button>
+        <button class="rb" data-cmd="clearFormat" title="Clear formatting"><svg class="ic"><use href="#i-clear"/></svg></button>
+        <button class="rb" id="btnCase" data-pop="popCase" title="Change case"><svg class="ic"><use href="#i-case"/></svg></button>
+      </div>
+      <div class="g-label">Font</div>
+    </div>
+
+    <div class="group">
+      <div class="g-row">
+        <button class="rb" data-cmd="listBullet" title="Bullets"><svg class="ic"><use href="#i-bullet"/></svg></button>
+        <button class="rb" data-cmd="listNumbered" title="Numbering"><svg class="ic"><use href="#i-number"/></svg></button>
+        <button class="rb" data-cmd="outdent" title="Decrease indent"><svg class="ic"><use href="#i-outdent"/></svg></button>
+        <button class="rb" data-cmd="indent" title="Increase indent"><svg class="ic"><use href="#i-indent"/></svg></button>
+      </div>
+      <div class="g-row">
+        <button class="rb" data-cmd="alignLeft" title="Align left (Ctrl+L)"><svg class="ic"><use href="#i-align-left"/></svg></button>
+        <button class="rb" data-cmd="alignCenter" title="Center (Ctrl+E)"><svg class="ic"><use href="#i-align-center"/></svg></button>
+        <button class="rb" data-cmd="alignRight" title="Align right (Ctrl+R)"><svg class="ic"><use href="#i-align-right"/></svg></button>
+        <button class="rb" data-cmd="alignJustify" title="Justify (Ctrl+J)"><svg class="ic"><use href="#i-align-justify"/></svg></button>
+        <button class="rb" id="btnLineSpacing" data-pop="popLineSpacing" title="Line spacing"><svg class="ic"><use href="#i-spacing"/></svg></button>
+      </div>
+      <div class="g-label">Paragraph</div>
+    </div>
+
+    <div class="group">
+      <div class="g-row">
+        <select class="rb-select style" id="styleSel" data-cmd="style" title="Styles"></select>
+      </div>
+      <div class="g-label">Styles</div>
+    </div>
+
+    <div class="group">
+      <div class="g-row">
+        <button class="rb big" data-cmd="find" title="Find (Ctrl+F)"><svg class="ic"><use href="#i-find"/></svg><span>Find</span></button>
+        <button class="rb" data-cmd="replace" title="Replace (Ctrl+H)"><svg class="ic"><use href="#i-replace"/></svg></button>
+        <button class="rb" data-cmd="selectAll" title="Select all (Ctrl+A)"><svg class="ic"><use href="#i-check"/></svg></button>
+      </div>
+      <div class="g-label">Editing</div>
+    </div>
+  </div>
+
+  <!-- INSERT -->
+  <div class="ribbon-panel" id="panel-insert">
+    <div class="group">
+      <div class="g-row">
+        <button class="rb big" id="btnTable" data-pop="popTable" title="Insert table"><svg class="ic"><use href="#i-table"/></svg><span>Table</span></button>
+      </div>
+      <div class="g-label">Tables</div>
+    </div>
+    <div class="group">
+      <div class="g-row">
+        <button class="rb big" data-cmd="insertPicture" title="Insert picture"><svg class="ic"><use href="#i-picture"/></svg><span>Pictures</span></button>
+      </div>
+      <div class="g-label">Illustrations</div>
+    </div>
+    <div class="group">
+      <div class="g-row">
+        <button class="rb big" data-cmd="insertLink" title="Insert link (Ctrl+K)"><svg class="ic"><use href="#i-link"/></svg><span>Link</span></button>
+      </div>
+      <div class="g-label">Links</div>
+    </div>
+    <div class="group">
+      <div class="g-row">
+        <button class="rb big" data-cmd="insertPageBreak" title="Page break (Ctrl+Enter)"><svg class="ic"><use href="#i-break"/></svg><span>Page Break</span></button>
+        <button class="rb big" data-cmd="insertHr" title="Horizontal rule"><svg class="ic"><use href="#i-rule"/></svg><span>Rule</span></button>
+      </div>
+      <div class="g-label">Pages</div>
+    </div>
+    <div class="group">
+      <div class="g-row">
+        <button class="rb big" id="btnSymbol" data-pop="popSymbol" title="Insert symbol"><svg class="ic"><use href="#i-symbol"/></svg><span>Symbol</span></button>
+        <button class="rb big" data-cmd="insertDate" title="Insert today's date"><svg class="ic"><use href="#i-doc"/></svg><span>Date</span></button>
+      </div>
+      <div class="g-label">Symbols</div>
+    </div>
+  </div>
+
+  <!-- LAYOUT -->
+  <div class="ribbon-panel" id="panel-layout">
+    <div class="group">
+      <div class="g-row">
+        <select class="rb-select style" id="marginsSel" data-cmd="margins" title="Margins"></select>
+        <select class="rb-select style" id="orientationSel" data-cmd="orientation" title="Orientation"></select>
+        <select class="rb-select style" id="sizeSel" data-cmd="pageSize" title="Page size"></select>
+      </div>
+      <div class="g-label">Page Setup</div>
+    </div>
+    <div class="group">
+      <div class="g-row">
+        <button class="rb big" id="btnPageColor" data-pop="popPageColor" title="Page color"><svg class="ic"><use href="#i-color"/></svg><span>Page Color</span></button>
+      </div>
+      <div class="g-label">Page Background</div>
+    </div>
+    <div class="group wide">
+      <div class="g-row">
+        <label class="num-field">Left<input id="indentLeftInput" type="number" step="0.1" min="0" max="6" value="0">″</label>
+        <label class="num-field">Right<input id="indentRightInput" type="number" step="0.1" min="0" max="6" value="0">″</label>
+        <label class="num-field">Before<input id="spaceBeforeInput" type="number" step="1" min="0" max="100" value="0">pt</label>
+        <label class="num-field">After<input id="spaceAfterInput" type="number" step="1" min="0" max="100" value="8">pt</label>
+      </div>
+      <div class="g-label">Paragraph Indent &amp; Spacing</div>
+    </div>
+  </div>
+
+  <!-- REVIEW -->
+  <div class="ribbon-panel" id="panel-review">
+    <div class="group">
+      <div class="g-row">
+        <button class="rb big" data-cmd="readAloud" title="Read the document aloud"><svg class="ic"><use href="#i-speak"/></svg><span>Read Aloud</span></button>
+        <button class="rb big" data-cmd="wordCount" title="Word count"><svg class="ic"><use href="#i-count"/></svg><span>Word Count</span></button>
+      </div>
+      <div class="g-label">Proofing</div>
+    </div>
+    <div class="group">
+      <div class="g-row">
+        <button class="rb big" data-cmd="find" title="Find (Ctrl+F)"><svg class="ic"><use href="#i-find"/></svg><span>Find</span></button>
+        <button class="rb big" data-cmd="replace" title="Replace (Ctrl+H)"><svg class="ic"><use href="#i-replace"/></svg><span>Replace</span></button>
+      </div>
+      <div class="g-label">Find &amp; Replace</div>
+    </div>
+    <div class="group">
+      <div class="g-row">
+        <span class="lang-chip">🌐 English (U.S.)</span>
+      </div>
+      <div class="g-label">Language</div>
+    </div>
+  </div>
+
+  <!-- VIEW -->
+  <div class="ribbon-panel" id="panel-view">
+    <div class="group">
+      <div class="g-row">
+        <button class="rb big active-view" id="btnPrintLayout" data-cmd="printView" title="Print layout"><svg class="ic"><use href="#i-doc"/></svg><span>Print Layout</span></button>
+        <button class="rb big" id="btnReadMode" data-cmd="readMode" title="Read mode"><svg class="ic"><use href="#i-read"/></svg><span>Read Mode</span></button>
+      </div>
+      <div class="g-label">Views</div>
+    </div>
+    <div class="group">
+      <div class="g-row">
+        <button class="rb big" id="btnToggleRuler" data-cmd="toggleRuler" title="Show/hide ruler"><svg class="ic"><use href="#i-ruler"/></svg><span>Ruler</span></button>
+      </div>
+      <div class="g-label">Show</div>
+    </div>
+    <div class="group">
+      <div class="g-row">
+        <button class="rb" data-cmd="zoomOut" title="Zoom out"><svg class="ic"><use href="#i-zoom-out"/></svg></button>
+        <input class="zoom-box" id="zoomPercentInput" type="text" value="100%" data-cmd="zoomPercent">
+        <button class="rb" data-cmd="zoomIn" title="Zoom in"><svg class="ic"><use href="#i-zoom-in"/></svg></button>
+        <button class="rb" data-cmd="zoom100" title="Zoom 100%"><svg class="ic"><use href="#i-zoom-100"/></svg></button>
+        <button class="rb" data-cmd="pageWidth" title="Fit page width"><svg class="ic"><use href="#i-width"/></svg></button>
+      </div>
+      <div class="g-label">Zoom</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ RULER ============ -->
+<div class="ruler-wrap" id="rulerWrap">
+  <div class="ruler" id="ruler">
+    <div class="ruler-ticks" id="rulerTicks"></div>
+    <div class="ruler-mark left" id="markLeft" title="Drag to change left margin"><span></span></div>
+    <div class="ruler-mark right" id="markRight" title="Drag to change right margin"><span></span></div>
+    <div class="ruler-mark first" id="markFirst" title="Drag to change first-line indent"><span></span></div>
+  </div>
+</div>
+
+<!-- ============ EDITOR ============ -->
+<main class="editor-area" id="editorArea">
+  <div class="zoom-wrap" id="zoomWrap">
+    <div class="sheet" id="sheet">
+      <div class="page" id="page" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" aria-label="Document body">
+        <p><br></p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ============ STATUS BAR ============ -->
+<footer class="statusbar">
+  <div class="sb-left">
+    <span id="sbPageInfo">Page 1 of 1</span>
+    <span class="sb-sep">·</span>
+    <span id="sbWordCount">0 words</span>
+    <span class="sb-sep">·</span>
+    <span id="sbLang">English (U.S.)</span>
+  </div>
+  <div class="sb-right">
+    <button class="sb-view active" id="sbPrintLayout" data-cmd="printView" title="Print layout"><svg class="ic"><use href="#i-doc"/></svg></button>
+    <button class="sb-view" id="sbReadMode" data-cmd="readMode" title="Read mode"><svg class="ic"><use href="#i-read"/></svg></button>
+    <span class="sb-sep"></span>
+    <button class="sb-zoom-btn" data-cmd="zoomOut" title="Zoom out"><svg class="ic"><use href="#i-zoom-out"/></svg></button>
+    <input type="range" class="zoom-slider" id="zoomSlider" min="50" max="200" step="5" value="100" title="Zoom">
+    <button class="sb-zoom-btn" data-cmd="zoomIn" title="Zoom in"><svg class="ic"><use href="#i-zoom-in"/></svg></button>
+    <span class="sb-zoom-label" id="sbZoomLabel">100%</span>
+  </div>
+</footer>
+
+<!-- ============ BACKSTAGE (File menu) ============ -->
+<div class="backstage" id="backstage" hidden>
+  <div class="bs-left">
+    <button class="bs-nav" data-bs="new"><svg class="ic"><use href="#i-new"/></svg><span>New</span></button>
+    <button class="bs-nav" data-bs="open"><svg class="ic"><use href="#i-open"/></svg><span>Open</span></button>
+    <button class="bs-nav" data-bs="save"><svg class="ic"><use href="#i-save"/></svg><span>Save / Save As</span></button>
+    <button class="bs-nav" data-bs="export"><svg class="ic"><use href="#i-export"/></svg><span>Export</span></button>
+    <button class="bs-nav" data-bs="print"><svg class="ic"><use href="#i-print"/></svg><span>Print</span></button>
+    <button class="bs-nav" data-bs="info"><svg class="ic"><use href="#i-stats"/></svg><span>Info</span></button>
+    <button class="bs-nav" data-bs="about"><svg class="ic"><use href="#i-doc"/></svg><span>About</span></button>
+  </div>
+  <div class="bs-right">
+    <button class="bs-close" id="bsClose" title="Back to document"><svg class="ic"><use href="#i-close"/></svg></button>
+
+    <div class="bs-panel" data-bs-panel="new">
+      <h2>New</h2>
+      <button class="bs-tile" id="btnNewBlank">
+        <div class="tile-preview blank"><span>+</span></div>
+        <div class="tile-name">Blank document</div>
+      </button>
+    </div>
+
+    <div class="bs-panel" data-bs-panel="open">
+      <h2>Open</h2>
+      <p class="bs-hint">Open a Microsoft Word (.docx), HTML, or plain-text (.txt, .md) file.</p>
+      <button class="btn primary" id="btnBrowse">Browse this device…</button>
+      <h3>Recent documents on this device</h3>
+      <div class="recent-list" id="recentList"><p class="bs-hint">No recent documents yet.</p></div>
+    </div>
+
+    <div class="bs-panel" data-bs-panel="save">
+      <h2>Save</h2>
+      <p class="bs-hint">Documents are saved automatically on this device as you type, so your work is never lost — even offline.</p>
+      <div class="bs-buttons">
+        <button class="btn primary" data-cmd="save"><svg class="ic"><use href="#i-save"/></svg> Save as Word document (.docx)</button>
+        <button class="btn" data-cmd="saveAs"><svg class="ic"><use href="#i-save"/></svg> Save As…</button>
+      </div>
+    </div>
+
+    <div class="bs-panel" data-bs-panel="export">
+      <h2>Export</h2>
+      <div class="bs-buttons">
+        <button class="btn primary" data-cmd="exportDocx"><svg class="ic"><use href="#i-doc"/></svg> Microsoft Word (.docx)</button>
+        <button class="btn" data-cmd="exportPdf"><svg class="ic"><use href="#i-print"/></svg> PDF (print to PDF)</button>
+        <button class="btn" data-cmd="exportHtml"><svg class="ic"><use href="#i-export"/></svg> Web page (.html)</button>
+        <button class="btn" data-cmd="exportTxt"><svg class="ic"><use href="#i-export"/></svg> Plain text (.txt)</button>
+      </div>
+    </div>
+
+    <div class="bs-panel" data-bs-panel="print">
+      <h2>Print</h2>
+      <p class="bs-hint">Print the document or save it as a PDF using your browser's print dialog.</p>
+      <div class="bs-buttons">
+        <button class="btn primary" data-cmd="print"><svg class="ic"><use href="#i-print"/></svg> Print…</button>
+      </div>
+    </div>
+
+    <div class="bs-panel" data-bs-panel="info">
+      <h2>Info</h2>
+      <div class="info-grid">
+        <div class="info-item"><span class="info-key">File name</span><span class="info-val" id="infoName">Untitled Document</span></div>
+        <div class="info-item"><span class="info-key">Words</span><span class="info-val" id="infoWords">0</span></div>
+        <div class="info-item"><span class="info-key">Characters</span><span class="info-val" id="infoChars">0</span></div>
+        <div class="info-item"><span class="info-key">Pages</span><span class="info-val" id="infoPages">1</span></div>
+        <div class="info-item"><span class="info-key">Page size</span><span class="info-val" id="infoSize">Letter</span></div>
+        <div class="info-item"><span class="info-key">Autosave</span><span class="info-val"><label class="switch"><input type="checkbox" id="autosaveChk" checked><span></span></label></span></div>
+        <div class="info-item"><span class="info-key">Offline</span><span class="info-val" id="infoOffline">Ready (installed files cached)</span></div>
+      </div>
+      <button class="btn" id="btnInstall2" style="display:none">Install this app</button>
+    </div>
+
+    <div class="bs-panel" data-bs-panel="about">
+      <h2>About WebWord</h2>
+      <p class="bs-hint">A free Microsoft Word–style word processor that runs entirely in your browser. Works fully offline, and your documents stay on your device.</p>
+      <ul class="feature-list">
+        <li>Rich text: fonts, sizes, colors, highlights, styles, alignment, lists</li>
+        <li>Insert tables, pictures, links, page breaks, symbols</li>
+        <li>Open &amp; save real <strong>.docx</strong> files (also HTML / TXT / PDF)</li>
+        <li>Find &amp; replace, word count, read aloud, undo / redo</li>
+        <li>Autosave to your device + offline install (PWA)</li>
+      </ul>
+      <p class="bs-hint">Version 1.0</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MINI TOOLBAR ============ -->
+<div class="mini-bar" id="miniBar" hidden>
+  <button class="rb" data-cmd="bold" title="Bold"><svg class="ic"><use href="#i-bold"/></svg></button>
+  <button class="rb" data-cmd="italic" title="Italic"><svg class="ic"><use href="#i-italic"/></svg></button>
+  <button class="rb" data-cmd="underline" title="Underline"><svg class="ic"><use href="#i-underline"/></svg></button>
+  <button class="rb" data-cmd="strike" title="Strikethrough"><svg class="ic"><use href="#i-strike"/></svg></button>
+  <button class="rb color-btn" data-pop="popColorFg" title="Font color"><svg class="ic"><use href="#i-color"/></svg><span class="bar" style="background:#c00000"></span></button>
+  <button class="rb color-btn" data-pop="popColorBg" title="Highlight"><svg class="ic"><use href="#i-highlight"/></svg><span class="bar" style="background:#ffff00"></span></button>
+</div>
+
+<!-- ============ TABLE TOOLBAR ============ -->
+<div class="table-bar" id="tableBar" hidden>
+  <button class="tb-mini" id="tbRowAbove" title="Insert row above">+ Row ↑</button>
+  <button class="tb-mini" id="tbRowBelow" title="Insert row below">+ Row ↓</button>
+  <button class="tb-mini" id="tbColLeft" title="Insert column left">+ Col ←</button>
+  <button class="tb-mini" id="tbColRight" title="Insert column right">+ Col →</button>
+  <button class="tb-mini" id="tbDelRow" title="Delete row">Del Row</button>
+  <button class="tb-mini" id="tbDelCol" title="Delete column">Del Col</button>
+  <button class="tb-mini" id="tbMerge" title="Merge with cell to the right / below">Merge</button>
+  <button class="tb-mini" id="tbSplit" title="Split merged cell">Split</button>
+  <button class="tb-mini" id="tbHeader" title="Toggle header row">Header Row</button>
+  <button class="tb-mini" id="tbDelTable" title="Delete table">Delete Table</button>
+</div>
+
+<!-- ============ POPOVERS ============ -->
+<div class="popover" id="popTable" hidden>
+  <div class="pop-table-head" id="popTableLabel">Insert Table</div>
+  <div class="pop-table-grid" id="popTableGrid"></div>
+</div>
+
+<div class="popover" id="popColorFg" hidden>
+  <div class="pop-title">Font color</div>
+  <div class="swatch-grid" id="fgSwatches"></div>
+  <div class="pop-foot"><input type="color" id="fgCustom" value="#c00000"> <span>More colors</span></div>
+</div>
+
+<div class="popover" id="popColorBg" hidden>
+  <div class="pop-title">Highlight color</div>
+  <div class="swatch-grid" id="bgSwatches"></div>
+  <div class="pop-foot"><button class="btn small" id="bgNoColor">No color</button> <input type="color" id="bgCustom" value="#ffff00"> <span>More colors</span></div>
+</div>
+
+<div class="popover" id="popPageColor" hidden>
+  <div class="pop-title">Page color</div>
+  <div class="swatch-grid" id="pageColorSwatches"></div>
+  <div class="pop-foot"><button class="btn small" id="pageNoColor">No color</button> <input type="color" id="pageCustom" value="#ffffff"></div>
+</div>
+
+<div class="popover" id="popCase" hidden>
+  <button class="pop-item" data-case="sentence">Sentence case.</button>
+  <button class="pop-item" data-case="lower">lowercase</button>
+  <button class="pop-item" data-case="upper">UPPERCASE</button>
+  <button class="pop-item" data-case="capitalize">Capitalize Each Word</button>
+  <button class="pop-item" data-case="toggle">tOGGLE cASE</button>
+</div>
+
+<div class="popover" id="popSymbol" hidden>
+  <div class="pop-title">Insert symbol</div>
+  <div class="symbol-grid" id="symbolGrid"></div>
+</div>
+
+<div class="popover" id="popLineSpacing" hidden>
+  <div class="pop-title">Line spacing</div>
+  <button class="pop-item" data-line="1">1.0</button>
+  <button class="pop-item" data-line="1.15">1.15</button>
+  <button class="pop-item" data-line="1.5">1.5</button>
+  <button class="pop-item" data-line="2">2.0</button>
+  <button class="pop-item" data-line="2.5">2.5</button>
+  <button class="pop-item" data-line="3">3.0</button>
+</div>
+
+<!-- ============ MODALS ============ -->
+<div class="modal-overlay" id="modalFind" hidden>
+  <div class="modal">
+    <div class="modal-head">Find and replace <button class="modal-x" data-close="modalFind"><svg class="ic"><use href="#i-close"/></svg></button></div>
+    <div class="modal-body">
+      <label class="fr-row">Find <input id="findInput" type="text" placeholder="Text to find"></label>
+      <label class="fr-row" id="replaceRow">Replace with <input id="replaceInput" type="text" placeholder="Replacement text"></label>
+      <label class="fr-opt"><input type="checkbox" id="findCaseChk"> Match case</label>
+      <div class="fr-status" id="findStatus"></div>
+      <div class="fr-buttons">
+        <button class="btn" id="btnFindNext">Find next</button>
+        <button class="btn" id="btnReplaceOne">Replace</button>
+        <button class="btn" id="btnReplaceAll">Replace all</button>
+        <button class="btn ghost" data-close="modalFind">Done</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalWordCount" hidden>
+  <div class="modal">
+    <div class="modal-head">Word count <button class="modal-x" data-close="modalWordCount"><svg class="ic"><use href="#i-close"/></svg></button></div>
+    <div class="modal-body">
+      <table class="wc-table">
+        <tr><td>Words</td><td id="wcWords">0</td></tr>
+        <tr><td>Characters (no spaces)</td><td id="wcChars">0</td></tr>
+        <tr><td>Characters (with spaces)</td><td id="wcCharsSp">0</td></tr>
+        <tr><td>Paragraphs</td><td id="wcParas">0</td></tr>
+        <tr><td>Lines</td><td id="wcLines">0</td></tr>
+        <tr><td>Pages</td><td id="wcPages">1</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalLink" hidden>
+  <div class="modal">
+    <div class="modal-head">Insert link <button class="modal-x" data-close="modalLink"><svg class="ic"><use href="#i-close"/></svg></button></div>
+    <div class="modal-body">
+      <label class="fr-row">Address <input id="linkUrlInput" type="text" placeholder="https://example.com"></label>
+      <div class="fr-buttons">
+        <button class="btn primary" id="btnLinkOk">Insert</button>
+        <button class="btn ghost" data-close="modalLink">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalConfirm" hidden>
+  <div class="modal">
+    <div class="modal-head">WebWord <button class="modal-x" data-close="modalConfirm"><svg class="ic"><use href="#i-close"/></svg></button></div>
+    <div class="modal-body">
+      <p id="confirmMsg" style="margin:0 0 16px;font-size:13.5px">Are you sure?</p>
+      <div class="fr-buttons">
+        <button class="btn primary" id="confirmOk">OK</button>
+        <button class="btn ghost" data-close="modalConfirm">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<!-- ============ HIDDEN INPUTS ============ -->
+<input type="file" id="openInput" accept=".docx,.doc,.html,.htm,.txt,.md" hidden>
+<input type="file" id="imageInput" accept="image/*" hidden>
+
+<script src="js/jszip.min.js"></script>
+<script src="js/docx.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
