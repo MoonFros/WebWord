@@ -2,18 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WebWord — Word Processor</title>
-<meta name="description" content="A free, offline-capable Microsoft Word–style document editor that runs in your browser. Create, format, save, open and export .docx documents.">
-<meta name="theme-color" content="#185abd">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>WebWord — Documents & Code</title>
+<meta name="description" content="Local-first document editor and offline code studio. Write, format, export Word files, and code on any device.">
+<meta name="theme-color" content="#1456d9">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-<!-- ============ ICON SPRITE ============ -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="i-undo" viewBox="0 0 24 24"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></symbol>
@@ -70,354 +71,335 @@
     <symbol id="i-stats" viewBox="0 0 24 24"><line x1="4" y1="20" x2="20" y2="20"/><path d="M6 20v-6"/><path d="M10 20V10"/><path d="M14 20V6"/><path d="M18 20v-8"/></symbol>
   </defs>
 </svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/><path d="m14 4-4 16"/></symbol>
+  <symbol id="i-library" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h7"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-outline" viewBox="0 0 24 24"><path d="M4 6h16M8 12h12M8 18h12"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></symbol>
+  <symbol id="i-focus" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-comment" viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/></symbol>
+  <symbol id="i-footnote" viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h5"/><text x="15" y="18" font-size="8" fill="currentColor">1</text></symbol>
+  <symbol id="i-toc" viewBox="0 0 24 24"><path d="M4 5h16M4 10h10M4 15h16M4 20h10"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m6 9 3 3-3 3M12 15h5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15M10 10v7M14 10v7"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 3 2 21h20z"/><path d="M12 9v5M12 17h.01"/></symbol>
+  <symbol id="i-command" viewBox="0 0 24 24"><path d="M9 9V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3z"/></symbol>
+</defs></svg>
 
-<!-- ============ TITLE BAR ============ -->
 <header class="titlebar">
   <div class="tb-left">
-    <div class="logo" aria-hidden="true">
-      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="#2b7cd3"/><path d="M14 2v6h6" fill="#a5c8f0"/><text x="8.6" y="17.5" font-size="8.5" font-weight="700" fill="#fff">W</text></svg>
-    </div>
+    <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="#2b7cd3"/><path d="M14 2v6h6" fill="#a5c8f0"/><text x="8.6" y="17.5" font-size="8.5" font-weight="700" fill="#fff">W</text></svg></div>
     <div class="doc-title-box">
       <input id="docTitleInput" type="text" value="Untitled Document" spellcheck="false" aria-label="Document name">
-      <div class="doc-save-row">
-        <span id="saveStatusDot" class="dot saved"></span><span id="saveStatusText">Saved</span>
-      </div>
+      <div class="doc-save-row"><span id="saveStatusDot" class="dot saved"></span><span id="saveStatusText">Loading library…</span></div>
     </div>
   </div>
+  <div class="workspace-switch" role="tablist" aria-label="Workspace">
+    <button id="modeDocument" class="ws-btn active" role="tab" aria-selected="true"><svg class="ic"><use href="#i-doc"/></svg><span>Documents</span></button>
+    <button id="modeCode" class="ws-btn" role="tab" aria-selected="false"><svg class="ic"><use href="#i-code"/></svg><span>Code</span></button>
+  </div>
   <div class="tb-actions">
-    <button class="tb-btn" id="btnUndoTop" data-cmd="undo" title="Undo (Ctrl+Z)"><svg class="ic"><use href="#i-undo"/></svg></button>
-    <button class="tb-btn" id="btnRedoTop" data-cmd="redo" title="Redo (Ctrl+Y)"><svg class="ic"><use href="#i-redo"/></svg></button>
-    <span class="tb-sep"></span>
-    <button class="tb-btn" id="btnInstall" title="Install WebWord as an app" style="display:none"><svg class="ic"><use href="#i-install"/></svg></button>
-    <button class="tb-btn" id="btnPrintTop" data-cmd="print" title="Print (Ctrl+P)"><svg class="ic"><use href="#i-print"/></svg></button>
-    <button class="tb-btn tb-save" id="btnSaveTop" data-cmd="save" title="Save as Word document (Ctrl+S)"><svg class="ic"><use href="#i-save"/></svg><span>Save</span></button>
+    <button class="tb-btn doc-only" id="btnUndoTop" data-cmd="undo" title="Undo (Ctrl+Z)" aria-label="Undo"><svg class="ic"><use href="#i-undo"/></svg></button>
+    <button class="tb-btn doc-only" id="btnRedoTop" data-cmd="redo" title="Redo (Ctrl+Y)" aria-label="Redo"><svg class="ic"><use href="#i-redo"/></svg></button>
+    <button class="tb-btn" id="btnCommands" title="Command palette (Ctrl+Shift+P)" aria-label="Command palette"><svg class="ic"><use href="#i-command"/></svg></button>
+    <button class="tb-btn" id="btnInstall" title="Install WebWord" aria-label="Install app" hidden><svg class="ic"><use href="#i-install"/></svg></button>
+    <button class="tb-btn doc-only" id="btnPrintTop" data-cmd="print" title="Print / PDF (Ctrl+P)" aria-label="Print"><svg class="ic"><use href="#i-print"/></svg></button>
+    <button class="tb-btn tb-save" id="btnSaveTop" data-cmd="save" title="Save to this device (Ctrl+S)"><svg class="ic"><use href="#i-save"/></svg><span>Save</span></button>
+    <button class="tb-btn" id="btnSaveAsTop" data-cmd="saveAs" title="Save As / export a copy" aria-label="Save As"><svg class="ic"><use href="#i-export"/></svg></button>
   </div>
 </header>
 
-<div id="offlineBanner" class="offline-banner" hidden>You're offline — WebWord keeps working, and changes are saved on this device.</div>
+<div id="offlineBanner" class="offline-banner" hidden><svg class="ic"><use href="#i-warning"/></svg><span id="offlineBannerText">You're offline. Local editing continues.</span></div>
+<div id="updateBanner" class="update-banner" hidden><span>A new WebWord version is ready.</span><button id="btnReloadUpdate" class="btn small">Reload</button><button id="btnDismissUpdate" class="btn small ghost">Later</button></div>
 
-<!-- ============ TAB BAR + RIBBON ============ -->
-<nav class="tabbar" id="tabBar">
-  <button class="tab" data-tab="file"><span>File</span></button>
-  <button class="tab active" data-tab="home"><span>Home</span></button>
-  <button class="tab" data-tab="insert"><span>Insert</span></button>
-  <button class="tab" data-tab="layout"><span>Layout</span></button>
-  <button class="tab" data-tab="review"><span>Review</span></button>
-  <button class="tab" data-tab="view"><span>View</span></button>
-</nav>
+<div id="documentWorkspace" class="workspace">
+  <nav class="tabbar" id="tabBar" aria-label="Ribbon tabs">
+    <button class="tab" data-tab="file"><span>File</span></button>
+    <button class="tab active" data-tab="home"><span>Home</span></button>
+    <button class="tab" data-tab="insert"><span>Insert</span></button>
+    <button class="tab" data-tab="layout"><span>Layout</span></button>
+    <button class="tab" data-tab="review"><span>Review</span></button>
+    <button class="tab" data-tab="view"><span>View</span></button>
+  </nav>
 
-<div class="ribbon" id="ribbon">
-
-  <!-- HOME -->
-  <div class="ribbon-panel active" id="panel-home">
-    <div class="group">
-      <div class="g-row">
-        <button class="rb big" data-cmd="paste" title="Paste (Ctrl+V)"><svg class="ic"><use href="#i-paste"/></svg><span>Paste</span></button>
-        <button class="rb" data-cmd="cut" title="Cut (Ctrl+X)"><svg class="ic"><use href="#i-cut"/></svg></button>
-        <button class="rb" data-cmd="copy" title="Copy (Ctrl+C)"><svg class="ic"><use href="#i-copy"/></svg></button>
-      </div>
-      <div class="g-label">Clipboard</div>
-    </div>
-
-    <div class="group wide">
-      <div class="g-row">
-        <select class="rb-select font" id="fontFamilySel" data-cmd="fontFamily" title="Font"></select>
-        <select class="rb-select size" id="fontSizeSel" data-cmd="fontSize" title="Font size"></select>
-        <button class="rb" data-cmd="growFont" title="Increase font size"><b style="font-size:15px">A+</b></button>
-        <button class="rb" data-cmd="shrinkFont" title="Decrease font size"><b style="font-size:11px">A−</b></button>
-      </div>
-      <div class="g-row">
+  <div class="ribbon" id="ribbon">
+    <div class="ribbon-panel active" id="panel-home">
+      <div class="group"><div class="g-row">
+        <button class="rb big" data-cmd="paste" title="Paste"><svg class="ic"><use href="#i-paste"/></svg><span>Paste</span></button>
+        <button class="rb" data-cmd="cut" title="Cut"><svg class="ic"><use href="#i-cut"/></svg></button>
+        <button class="rb" data-cmd="copy" title="Copy"><svg class="ic"><use href="#i-copy"/></svg></button>
+      </div><div class="g-label">Clipboard</div></div>
+      <div class="group wide"><div class="g-row">
+        <select class="rb-select font" id="fontFamilySel" data-cmd="fontFamily" title="Font" aria-label="Font"></select>
+        <select class="rb-select size" id="fontSizeSel" data-cmd="fontSize" title="Font size" aria-label="Font size"></select>
+        <button class="rb" data-cmd="growFont" title="Increase font size"><b>A+</b></button>
+        <button class="rb" data-cmd="shrinkFont" title="Decrease font size"><b>A−</b></button>
+      </div><div class="g-row">
         <button class="rb" data-cmd="bold" title="Bold (Ctrl+B)"><svg class="ic"><use href="#i-bold"/></svg></button>
         <button class="rb" data-cmd="italic" title="Italic (Ctrl+I)"><svg class="ic"><use href="#i-italic"/></svg></button>
         <button class="rb" data-cmd="underline" title="Underline (Ctrl+U)"><svg class="ic"><use href="#i-underline"/></svg></button>
         <button class="rb" data-cmd="strike" title="Strikethrough"><svg class="ic"><use href="#i-strike"/></svg></button>
         <button class="rb" data-cmd="subscript" title="Subscript"><svg class="ic"><use href="#i-sub"/></svg></button>
         <button class="rb" data-cmd="superscript" title="Superscript"><svg class="ic"><use href="#i-sup"/></svg></button>
-        <button class="rb color-btn" id="btnFontColor" data-pop="popColorFg" title="Font color"><svg class="ic"><use href="#i-color"/></svg><span class="bar" id="fgBar" style="background:#c00000"></span></button>
-        <button class="rb color-btn" id="btnHighlight" data-pop="popColorBg" title="Highlight"><svg class="ic"><use href="#i-highlight"/></svg><span class="bar" id="bgBar" style="background:#ffff00"></span></button>
+        <button class="rb color-btn" data-pop="popColorFg" title="Font color"><svg class="ic"><use href="#i-color"/></svg><span class="bar" style="background:#c00000"></span></button>
+        <button class="rb color-btn" data-pop="popColorBg" title="Highlight"><svg class="ic"><use href="#i-highlight"/></svg><span class="bar" style="background:#ffff00"></span></button>
         <button class="rb" data-cmd="clearFormat" title="Clear formatting"><svg class="ic"><use href="#i-clear"/></svg></button>
-        <button class="rb" id="btnCase" data-pop="popCase" title="Change case"><svg class="ic"><use href="#i-case"/></svg></button>
-      </div>
-      <div class="g-label">Font</div>
-    </div>
-
-    <div class="group">
-      <div class="g-row">
+        <button class="rb" data-pop="popCase" title="Change case"><svg class="ic"><use href="#i-case"/></svg></button>
+      </div><div class="g-label">Font</div></div>
+      <div class="group"><div class="g-row">
         <button class="rb" data-cmd="listBullet" title="Bullets"><svg class="ic"><use href="#i-bullet"/></svg></button>
         <button class="rb" data-cmd="listNumbered" title="Numbering"><svg class="ic"><use href="#i-number"/></svg></button>
         <button class="rb" data-cmd="outdent" title="Decrease indent"><svg class="ic"><use href="#i-outdent"/></svg></button>
         <button class="rb" data-cmd="indent" title="Increase indent"><svg class="ic"><use href="#i-indent"/></svg></button>
-      </div>
-      <div class="g-row">
-        <button class="rb" data-cmd="alignLeft" title="Align left (Ctrl+L)"><svg class="ic"><use href="#i-align-left"/></svg></button>
-        <button class="rb" data-cmd="alignCenter" title="Center (Ctrl+E)"><svg class="ic"><use href="#i-align-center"/></svg></button>
-        <button class="rb" data-cmd="alignRight" title="Align right (Ctrl+R)"><svg class="ic"><use href="#i-align-right"/></svg></button>
-        <button class="rb" data-cmd="alignJustify" title="Justify (Ctrl+J)"><svg class="ic"><use href="#i-align-justify"/></svg></button>
-        <button class="rb" id="btnLineSpacing" data-pop="popLineSpacing" title="Line spacing"><svg class="ic"><use href="#i-spacing"/></svg></button>
-      </div>
-      <div class="g-label">Paragraph</div>
-    </div>
-
-    <div class="group">
-      <div class="g-row">
-        <select class="rb-select style" id="styleSel" data-cmd="style" title="Styles"></select>
-      </div>
-      <div class="g-label">Styles</div>
-    </div>
-
-    <div class="group">
-      <div class="g-row">
+      </div><div class="g-row">
+        <button class="rb" data-cmd="alignLeft" title="Align left"><svg class="ic"><use href="#i-align-left"/></svg></button>
+        <button class="rb" data-cmd="alignCenter" title="Center"><svg class="ic"><use href="#i-align-center"/></svg></button>
+        <button class="rb" data-cmd="alignRight" title="Align right"><svg class="ic"><use href="#i-align-right"/></svg></button>
+        <button class="rb" data-cmd="alignJustify" title="Justify"><svg class="ic"><use href="#i-align-justify"/></svg></button>
+        <button class="rb" data-pop="popLineSpacing" title="Line spacing"><svg class="ic"><use href="#i-spacing"/></svg></button>
+        <button class="rb" data-cmd="rtl" title="Right-to-left paragraph">RTL</button>
+      </div><div class="g-label">Paragraph</div></div>
+      <div class="group"><div class="g-row"><select class="rb-select style" id="styleSel" data-cmd="style" title="Styles" aria-label="Paragraph style"></select></div><div class="g-label">Styles</div></div>
+      <div class="group"><div class="g-row">
         <button class="rb big" data-cmd="find" title="Find (Ctrl+F)"><svg class="ic"><use href="#i-find"/></svg><span>Find</span></button>
         <button class="rb" data-cmd="replace" title="Replace (Ctrl+H)"><svg class="ic"><use href="#i-replace"/></svg></button>
-        <button class="rb" data-cmd="selectAll" title="Select all (Ctrl+A)"><svg class="ic"><use href="#i-check"/></svg></button>
-      </div>
-      <div class="g-label">Editing</div>
+        <button class="rb" data-cmd="selectAll" title="Select all"><svg class="ic"><use href="#i-check"/></svg></button>
+      </div><div class="g-label">Editing</div></div>
     </div>
-  </div>
 
-  <!-- INSERT -->
-  <div class="ribbon-panel" id="panel-insert">
-    <div class="group">
-      <div class="g-row">
-        <button class="rb big" id="btnTable" data-pop="popTable" title="Insert table"><svg class="ic"><use href="#i-table"/></svg><span>Table</span></button>
-      </div>
-      <div class="g-label">Tables</div>
-    </div>
-    <div class="group">
-      <div class="g-row">
-        <button class="rb big" data-cmd="insertPicture" title="Insert picture"><svg class="ic"><use href="#i-picture"/></svg><span>Pictures</span></button>
-      </div>
-      <div class="g-label">Illustrations</div>
-    </div>
-    <div class="group">
-      <div class="g-row">
-        <button class="rb big" data-cmd="insertLink" title="Insert link (Ctrl+K)"><svg class="ic"><use href="#i-link"/></svg><span>Link</span></button>
-      </div>
-      <div class="g-label">Links</div>
-    </div>
-    <div class="group">
-      <div class="g-row">
-        <button class="rb big" data-cmd="insertPageBreak" title="Page break (Ctrl+Enter)"><svg class="ic"><use href="#i-break"/></svg><span>Page Break</span></button>
+    <div class="ribbon-panel" id="panel-insert">
+      <div class="group"><div class="g-row"><button class="rb big" data-pop="popTable" title="Insert table"><svg class="ic"><use href="#i-table"/></svg><span>Table</span></button></div><div class="g-label">Tables</div></div>
+      <div class="group"><div class="g-row"><button class="rb big" data-cmd="insertPicture" title="Insert picture"><svg class="ic"><use href="#i-picture"/></svg><span>Picture</span></button></div><div class="g-label">Illustrations</div></div>
+      <div class="group"><div class="g-row"><button class="rb big" data-cmd="insertLink" title="Insert link (Ctrl+K)"><svg class="ic"><use href="#i-link"/></svg><span>Link</span></button></div><div class="g-label">Links</div></div>
+      <div class="group"><div class="g-row">
+        <button class="rb big" data-cmd="insertPageBreak" title="Page break (Ctrl+Enter)"><svg class="ic"><use href="#i-break"/></svg><span>Page break</span></button>
         <button class="rb big" data-cmd="insertHr" title="Horizontal rule"><svg class="ic"><use href="#i-rule"/></svg><span>Rule</span></button>
-      </div>
-      <div class="g-label">Pages</div>
+        <button class="rb big" data-cmd="insertToc" title="Insert contents from headings"><svg class="ic"><use href="#i-toc"/></svg><span>Contents</span></button>
+      </div><div class="g-label">Pages</div></div>
+      <div class="group"><div class="g-row">
+        <button class="rb big" data-pop="popSymbol" title="Insert symbol"><svg class="ic"><use href="#i-symbol"/></svg><span>Symbol</span></button>
+        <button class="rb big" data-cmd="insertDate" title="Insert date"><svg class="ic"><use href="#i-doc"/></svg><span>Date</span></button>
+        <button class="rb big" data-cmd="insertFootnote" title="Insert footnote"><svg class="ic"><use href="#i-footnote"/></svg><span>Footnote</span></button>
+        <button class="rb big" data-cmd="insertCodeBlock" title="Insert code block"><svg class="ic"><use href="#i-code"/></svg><span>Code block</span></button>
+        <button class="rb big" data-cmd="insertCallout" title="Insert callout"><svg class="ic"><use href="#i-comment"/></svg><span>Callout</span></button>
+      </div><div class="g-label">Content</div></div>
     </div>
-    <div class="group">
-      <div class="g-row">
-        <button class="rb big" id="btnSymbol" data-pop="popSymbol" title="Insert symbol"><svg class="ic"><use href="#i-symbol"/></svg><span>Symbol</span></button>
-        <button class="rb big" data-cmd="insertDate" title="Insert today's date"><svg class="ic"><use href="#i-doc"/></svg><span>Date</span></button>
-      </div>
-      <div class="g-label">Symbols</div>
-    </div>
-  </div>
 
-  <!-- LAYOUT -->
-  <div class="ribbon-panel" id="panel-layout">
-    <div class="group">
-      <div class="g-row">
-        <select class="rb-select style" id="marginsSel" data-cmd="margins" title="Margins"></select>
-        <select class="rb-select style" id="orientationSel" data-cmd="orientation" title="Orientation"></select>
-        <select class="rb-select style" id="sizeSel" data-cmd="pageSize" title="Page size"></select>
-      </div>
-      <div class="g-label">Page Setup</div>
-    </div>
-    <div class="group">
-      <div class="g-row">
-        <button class="rb big" id="btnPageColor" data-pop="popPageColor" title="Page color"><svg class="ic"><use href="#i-color"/></svg><span>Page Color</span></button>
-      </div>
-      <div class="g-label">Page Background</div>
-    </div>
-    <div class="group wide">
-      <div class="g-row">
+    <div class="ribbon-panel" id="panel-layout">
+      <div class="group"><div class="g-row">
+        <select class="rb-select style" id="marginsSel" data-cmd="margins" title="Margins" aria-label="Margins"></select>
+        <select class="rb-select style" id="orientationSel" data-cmd="orientation" title="Orientation" aria-label="Orientation"></select>
+        <select class="rb-select style" id="sizeSel" data-cmd="pageSize" title="Page size" aria-label="Page size"></select>
+      </div><div class="g-label">Page setup</div></div>
+      <div class="group"><div class="g-row">
+        <button class="rb big" data-pop="popPageColor" title="Page color"><svg class="ic"><use href="#i-color"/></svg><span>Page color</span></button>
+        <button class="rb big" data-cmd="headerFooter" title="Word header and footer"><svg class="ic"><use href="#i-doc"/></svg><span>Header / footer</span></button>
+      </div><div class="g-label">Page</div></div>
+      <div class="group wide"><div class="g-row">
         <label class="num-field">Left<input id="indentLeftInput" type="number" step="0.1" min="0" max="6" value="0">″</label>
         <label class="num-field">Right<input id="indentRightInput" type="number" step="0.1" min="0" max="6" value="0">″</label>
-        <label class="num-field">Before<input id="spaceBeforeInput" type="number" step="1" min="0" max="100" value="0">pt</label>
-        <label class="num-field">After<input id="spaceAfterInput" type="number" step="1" min="0" max="100" value="8">pt</label>
-      </div>
-      <div class="g-label">Paragraph Indent &amp; Spacing</div>
+        <label class="num-field">Before<input id="spaceBeforeInput" type="number" step="1" min="0" max="200" value="0">pt</label>
+        <label class="num-field">After<input id="spaceAfterInput" type="number" step="1" min="0" max="200" value="8">pt</label>
+      </div><div class="g-label">Paragraph indent &amp; spacing</div></div>
     </div>
-  </div>
 
-  <!-- REVIEW -->
-  <div class="ribbon-panel" id="panel-review">
-    <div class="group">
-      <div class="g-row">
-        <button class="rb big" data-cmd="readAloud" title="Read the document aloud"><svg class="ic"><use href="#i-speak"/></svg><span>Read Aloud</span></button>
-        <button class="rb big" data-cmd="wordCount" title="Word count"><svg class="ic"><use href="#i-count"/></svg><span>Word Count</span></button>
-      </div>
-      <div class="g-label">Proofing</div>
+    <div class="ribbon-panel" id="panel-review">
+      <div class="group"><div class="g-row">
+        <button class="rb big" data-cmd="readAloud" title="Read aloud"><svg class="ic"><use href="#i-speak"/></svg><span>Read aloud</span></button>
+        <button class="rb big" data-cmd="wordCount" title="Writing stats"><svg class="ic"><use href="#i-count"/></svg><span>Stats &amp; goal</span></button>
+        <button class="rb big" data-cmd="outline" title="Outline, notes and comments"><svg class="ic"><use href="#i-outline"/></svg><span>Outline</span></button>
+      </div><div class="g-label">Writing</div></div>
+      <div class="group"><div class="g-row">
+        <button class="rb big" data-cmd="comment" title="Add comment"><svg class="ic"><use href="#i-comment"/></svg><span>Comment</span></button>
+        <button class="rb big" data-cmd="find" title="Find"><svg class="ic"><use href="#i-find"/></svg><span>Find</span></button>
+        <button class="rb big" data-cmd="replace" title="Replace"><svg class="ic"><use href="#i-replace"/></svg><span>Replace</span></button>
+      </div><div class="g-label">Review</div></div>
+      <div class="group"><div class="g-row"><select class="rb-select style" id="languageSel" title="Proofing language" aria-label="Language"></select></div><div class="g-label">Language</div></div>
     </div>
-    <div class="group">
-      <div class="g-row">
-        <button class="rb big" data-cmd="find" title="Find (Ctrl+F)"><svg class="ic"><use href="#i-find"/></svg><span>Find</span></button>
-        <button class="rb big" data-cmd="replace" title="Replace (Ctrl+H)"><svg class="ic"><use href="#i-replace"/></svg><span>Replace</span></button>
-      </div>
-      <div class="g-label">Find &amp; Replace</div>
-    </div>
-    <div class="group">
-      <div class="g-row">
-        <span class="lang-chip">🌐 English (U.S.)</span>
-      </div>
-      <div class="g-label">Language</div>
-    </div>
-  </div>
 
-  <!-- VIEW -->
-  <div class="ribbon-panel" id="panel-view">
-    <div class="group">
-      <div class="g-row">
-        <button class="rb big active-view" id="btnPrintLayout" data-cmd="printView" title="Print layout"><svg class="ic"><use href="#i-doc"/></svg><span>Print Layout</span></button>
-        <button class="rb big" id="btnReadMode" data-cmd="readMode" title="Read mode"><svg class="ic"><use href="#i-read"/></svg><span>Read Mode</span></button>
-      </div>
-      <div class="g-label">Views</div>
-    </div>
-    <div class="group">
-      <div class="g-row">
-        <button class="rb big" id="btnToggleRuler" data-cmd="toggleRuler" title="Show/hide ruler"><svg class="ic"><use href="#i-ruler"/></svg><span>Ruler</span></button>
-      </div>
-      <div class="g-label">Show</div>
-    </div>
-    <div class="group">
-      <div class="g-row">
+    <div class="ribbon-panel" id="panel-view">
+      <div class="group"><div class="g-row">
+        <button class="rb big active-view" id="btnPrintLayout" data-cmd="printView" title="Print layout"><svg class="ic"><use href="#i-doc"/></svg><span>Print layout</span></button>
+        <button class="rb big" id="btnReadMode" data-cmd="readMode" title="Read mode"><svg class="ic"><use href="#i-read"/></svg><span>Read mode</span></button>
+        <button class="rb big" id="btnFocusMode" data-cmd="focusMode" title="Focus mode"><svg class="ic"><use href="#i-focus"/></svg><span>Focus</span></button>
+      </div><div class="g-label">Views</div></div>
+      <div class="group"><div class="g-row">
+        <button class="rb big" id="btnToggleRuler" data-cmd="toggleRuler" title="Ruler"><svg class="ic"><use href="#i-ruler"/></svg><span>Ruler</span></button>
+        <button class="rb big" id="btnMobileFlow" data-cmd="mobileFlow" title="Fit text to phone width"><svg class="ic"><use href="#i-width"/></svg><span>Mobile flow</span></button>
+        <button class="rb big" id="btnDarkMode" data-cmd="darkMode" title="Dark interface"><svg class="ic"><use href="#i-moon"/></svg><span>Dark UI</span></button>
+      </div><div class="g-label">Comfort</div></div>
+      <div class="group"><div class="g-row">
         <button class="rb" data-cmd="zoomOut" title="Zoom out"><svg class="ic"><use href="#i-zoom-out"/></svg></button>
-        <input class="zoom-box" id="zoomPercentInput" type="text" value="100%" data-cmd="zoomPercent">
+        <input class="zoom-box" id="zoomPercentInput" type="text" value="100%" data-cmd="zoomPercent" aria-label="Zoom percent">
         <button class="rb" data-cmd="zoomIn" title="Zoom in"><svg class="ic"><use href="#i-zoom-in"/></svg></button>
         <button class="rb" data-cmd="zoom100" title="Zoom 100%"><svg class="ic"><use href="#i-zoom-100"/></svg></button>
         <button class="rb" data-cmd="pageWidth" title="Fit page width"><svg class="ic"><use href="#i-width"/></svg></button>
-      </div>
-      <div class="g-label">Zoom</div>
+      </div><div class="g-label">Zoom</div></div>
     </div>
   </div>
-</div>
 
-<!-- ============ RULER ============ -->
-<div class="ruler-wrap" id="rulerWrap">
-  <div class="ruler" id="ruler">
+  <div class="ruler-wrap" id="rulerWrap"><div class="ruler" id="ruler">
     <div class="ruler-ticks" id="rulerTicks"></div>
-    <div class="ruler-mark left" id="markLeft" title="Drag to change left margin"><span></span></div>
-    <div class="ruler-mark right" id="markRight" title="Drag to change right margin"><span></span></div>
-    <div class="ruler-mark first" id="markFirst" title="Drag to change first-line indent"><span></span></div>
-  </div>
+    <div class="ruler-mark left" id="markLeft" title="Left margin"><span></span></div>
+    <div class="ruler-mark right" id="markRight" title="Right margin"><span></span></div>
+    <div class="ruler-mark first" id="markFirst" title="First-line indent"><span></span></div>
+  </div></div>
+
+  <main class="editor-area" id="editorArea">
+    <div class="zoom-wrap" id="zoomWrap"><div class="sheet" id="sheet">
+      <div class="sheet-header" id="sheetHeader" hidden></div>
+      <div class="page" id="page" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" aria-label="Document body" data-placeholder="Start writing…"><p><br></p></div>
+      <div class="sheet-footer" id="sheetFooter" hidden></div>
+    </div></div>
+  </main>
+
+  <footer class="statusbar">
+    <div class="sb-left">
+      <button class="sb-link" id="sbPageInfo" data-cmd="wordCount" title="Page estimate and stats">≈ 1 page</button>
+      <span class="sb-sep">·</span>
+      <button class="sb-link" id="sbWordCount" data-cmd="wordCount">0 words</button>
+      <span class="sb-sep">·</span><span id="sbReadingTime">0 min read</span>
+      <span class="sb-sep desktop-only">·</span><span id="sbStorage" class="desktop-only">Local library</span>
+    </div>
+    <div class="sb-right">
+      <span id="sbOffline" class="offline-chip" title="Offline cache status">…</span>
+      <button class="sb-view active" id="sbPrintLayout" data-cmd="printView" title="Print layout"><svg class="ic"><use href="#i-doc"/></svg></button>
+      <button class="sb-view" id="sbReadMode" data-cmd="readMode" title="Read mode"><svg class="ic"><use href="#i-read"/></svg></button>
+      <button class="sb-zoom-btn" data-cmd="zoomOut" title="Zoom out"><svg class="ic"><use href="#i-zoom-out"/></svg></button>
+      <input type="range" class="zoom-slider" id="zoomSlider" min="30" max="200" step="5" value="100" aria-label="Zoom">
+      <button class="sb-zoom-btn" data-cmd="zoomIn" title="Zoom in"><svg class="ic"><use href="#i-zoom-in"/></svg></button>
+      <span class="sb-zoom-label" id="sbZoomLabel">100%</span>
+    </div>
+  </footer>
 </div>
 
-<!-- ============ EDITOR ============ -->
-<main class="editor-area" id="editorArea">
-  <div class="zoom-wrap" id="zoomWrap">
-    <div class="sheet" id="sheet">
-      <div class="page" id="page" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" aria-label="Document body">
-        <p><br></p>
-      </div>
+<div id="codeWorkspace" class="workspace code-workspace" hidden>
+  <div class="code-topbar">
+    <div class="code-project">
+      <svg class="ic"><use href="#i-code"/></svg>
+      <input id="codeProjectTitle" type="text" value="Untitled project" aria-label="Project name" spellcheck="false">
+      <span id="codeSaveStatus" class="code-save-status">Local project</span>
+    </div>
+    <div class="code-actions">
+      <button class="btn small" id="btnCodeNewFile" title="New file"><svg class="ic"><use href="#i-plus"/></svg><span>File</span></button>
+      <button class="btn small" id="btnCodeImport" title="Import code files or ZIP"><svg class="ic"><use href="#i-open"/></svg><span>Import</span></button>
+      <button class="btn small" id="btnCodeExport" title="Download project ZIP"><svg class="ic"><use href="#i-export"/></svg><span>ZIP</span></button>
+      <button class="btn small" id="btnCodeTidy" title="Format JSON">{ }</button>
+      <button class="btn small primary" id="btnCodeRun" title="Run HTML/CSS/JS preview (Ctrl+Enter)"><svg class="ic"><use href="#i-play"/></svg><span>Preview</span></button>
+      <button class="btn small" id="btnCodeRunJs" title="Run active JavaScript in a stoppable worker"><svg class="ic"><use href="#i-terminal"/></svg><span>Run JS</span></button>
+      <button class="btn small" id="btnCodeStop" title="Stop preview / worker"><svg class="ic"><use href="#i-stop"/></svg></button>
     </div>
   </div>
-</main>
-
-<!-- ============ STATUS BAR ============ -->
-<footer class="statusbar">
-  <div class="sb-left">
-    <span id="sbPageInfo">Page 1 of 1</span>
-    <span class="sb-sep">·</span>
-    <span id="sbWordCount">0 words</span>
-    <span class="sb-sep">·</span>
-    <span id="sbLang">English (U.S.)</span>
+  <div class="code-filebar"><div id="codeFileTabs" class="code-file-tabs" role="tablist"></div><div class="code-view-switch">
+    <button class="btn small ghost active" data-code-view="split">Split</button><button class="btn small ghost" data-code-view="editor">Editor</button><button class="btn small ghost" data-code-view="preview">Preview</button>
+  </div></div>
+  <div class="code-mobile-toolbar">
+    <button data-code-cmd="undo">Undo</button><button data-code-cmd="redo">Redo</button><button data-code-cmd="indentLess">⇤</button><button data-code-cmd="indentMore">⇥</button><button data-code-cmd="toggleComment">Comment</button><button data-code-cmd="openSearchPanel">Find</button><button data-code-cmd="selectAll">All</button>
   </div>
-  <div class="sb-right">
-    <button class="sb-view active" id="sbPrintLayout" data-cmd="printView" title="Print layout"><svg class="ic"><use href="#i-doc"/></svg></button>
-    <button class="sb-view" id="sbReadMode" data-cmd="readMode" title="Read mode"><svg class="ic"><use href="#i-read"/></svg></button>
-    <span class="sb-sep"></span>
-    <button class="sb-zoom-btn" data-cmd="zoomOut" title="Zoom out"><svg class="ic"><use href="#i-zoom-out"/></svg></button>
-    <input type="range" class="zoom-slider" id="zoomSlider" min="50" max="200" step="5" value="100" title="Zoom">
-    <button class="sb-zoom-btn" data-cmd="zoomIn" title="Zoom in"><svg class="ic"><use href="#i-zoom-in"/></svg></button>
-    <span class="sb-zoom-label" id="sbZoomLabel">100%</span>
+  <div class="code-main" id="codeMain" data-view="split">
+    <section class="code-editor-pane"><div id="codeEditorHost" class="code-editor-host"></div></section>
+    <section class="code-preview-pane">
+      <div class="preview-head"><span>Live preview</span><span class="preview-note">Sandboxed · network blocked</span></div>
+      <iframe id="codePreviewFrame" title="Code preview" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+      <div class="console-head"><span>Console</span><button id="btnCodeClearConsole" class="btn small ghost">Clear</button></div>
+      <div id="codeConsole" class="code-console" aria-live="polite"></div>
+    </section>
   </div>
-</footer>
+  <footer class="statusbar code-statusbar"><div class="sb-left"><span id="codeCursor">Ln 1, Col 1</span><span class="sb-sep">·</span><span id="codeLanguage">HTML</span><span class="sb-sep">·</span><span>JavaScript runs locally; Python files are edit-only.</span></div><div class="sb-right"><span id="codeOffline" class="offline-chip">…</span></div></footer>
+</div>
 
-<!-- ============ BACKSTAGE (File menu) ============ -->
+<!-- Backstage -->
 <div class="backstage" id="backstage" hidden>
   <div class="bs-left">
     <button class="bs-nav" data-bs="new"><svg class="ic"><use href="#i-new"/></svg><span>New</span></button>
-    <button class="bs-nav" data-bs="open"><svg class="ic"><use href="#i-open"/></svg><span>Open</span></button>
+    <button class="bs-nav" data-bs="open"><svg class="ic"><use href="#i-library"/></svg><span>Library</span></button>
     <button class="bs-nav" data-bs="save"><svg class="ic"><use href="#i-save"/></svg><span>Save / Save As</span></button>
     <button class="bs-nav" data-bs="export"><svg class="ic"><use href="#i-export"/></svg><span>Export</span></button>
+    <button class="bs-nav" data-bs="history"><svg class="ic"><use href="#i-history"/></svg><span>History</span></button>
     <button class="bs-nav" data-bs="print"><svg class="ic"><use href="#i-print"/></svg><span>Print</span></button>
-    <button class="bs-nav" data-bs="info"><svg class="ic"><use href="#i-stats"/></svg><span>Info</span></button>
+    <button class="bs-nav" data-bs="info"><svg class="ic"><use href="#i-shield"/></svg><span>Storage &amp; offline</span></button>
     <button class="bs-nav" data-bs="about"><svg class="ic"><use href="#i-doc"/></svg><span>About</span></button>
   </div>
   <div class="bs-right">
-    <button class="bs-close" id="bsClose" title="Back to document"><svg class="ic"><use href="#i-close"/></svg></button>
-
+    <button class="bs-close" id="bsClose" title="Back to editor" aria-label="Close File menu"><svg class="ic"><use href="#i-close"/></svg></button>
     <div class="bs-panel" data-bs-panel="new">
-      <h2>New</h2>
-      <button class="bs-tile" id="btnNewBlank">
-        <div class="tile-preview blank"><span>+</span></div>
-        <div class="tile-name">Blank document</div>
-      </button>
+      <h2>Start something good</h2><p class="bs-hint">Templates stay on your device. Pick a document or a code project.</p>
+      <div class="template-grid" id="templateGrid"></div>
     </div>
-
     <div class="bs-panel" data-bs-panel="open">
-      <h2>Open</h2>
-      <p class="bs-hint">Open a Microsoft Word (.docx), HTML, or plain-text (.txt, .md) file.</p>
-      <button class="btn primary" id="btnBrowse">Browse this device…</button>
-      <h3>Recent documents on this device</h3>
-      <div class="recent-list" id="recentList"><p class="bs-hint">No recent documents yet.</p></div>
+      <h2>Your library</h2><p class="bs-hint">Documents and code projects saved in this browser. Export important work regularly.</p>
+      <div class="library-tools"><input id="librarySearch" type="search" placeholder="Search titles…" aria-label="Search library"><button class="btn primary" id="btnBrowse"><svg class="ic"><use href="#i-open"/></svg> Open file…</button></div>
+      <div class="recent-list" id="recentList"></div>
     </div>
-
     <div class="bs-panel" data-bs-panel="save">
-      <h2>Save</h2>
-      <p class="bs-hint">Documents are saved automatically on this device as you type, so your work is never lost — even offline.</p>
+      <h2>Save your work</h2>
+      <div class="save-explainer"><strong>Save</strong> writes to this device's library. <strong>Save As</strong> lets you name and download a copy in the format you choose.</div>
       <div class="bs-buttons">
-        <button class="btn primary" data-cmd="save"><svg class="ic"><use href="#i-save"/></svg> Save as Word document (.docx)</button>
-        <button class="btn" data-cmd="saveAs"><svg class="ic"><use href="#i-save"/></svg> Save As…</button>
+        <button class="btn primary" data-cmd="save"><svg class="ic"><use href="#i-save"/></svg> Save to this device</button>
+        <button class="btn" data-cmd="saveAs"><svg class="ic"><use href="#i-export"/></svg> Save As… (choose format)</button>
+        <button class="btn" data-cmd="saveCopy"><svg class="ic"><use href="#i-copy"/></svg> Duplicate in library</button>
       </div>
+      <p class="bs-hint" id="savePanelStatus">Autosave is on.</p>
     </div>
-
     <div class="bs-panel" data-bs-panel="export">
-      <h2>Export</h2>
+      <h2>Export a copy</h2><p class="bs-hint">DOCX uses a standards-based Word package. PDF uses your browser's print dialog.</p>
       <div class="bs-buttons">
-        <button class="btn primary" data-cmd="exportDocx"><svg class="ic"><use href="#i-doc"/></svg> Microsoft Word (.docx)</button>
-        <button class="btn" data-cmd="exportPdf"><svg class="ic"><use href="#i-print"/></svg> PDF (print to PDF)</button>
+        <button class="btn primary" data-cmd="exportDocx"><svg class="ic"><use href="#i-doc"/></svg> Word document (.docx)</button>
+        <button class="btn" data-cmd="exportPdf"><svg class="ic"><use href="#i-print"/></svg> PDF / print</button>
         <button class="btn" data-cmd="exportHtml"><svg class="ic"><use href="#i-export"/></svg> Web page (.html)</button>
+        <button class="btn" data-cmd="exportMd"><svg class="ic"><use href="#i-export"/></svg> Markdown (.md)</button>
         <button class="btn" data-cmd="exportTxt"><svg class="ic"><use href="#i-export"/></svg> Plain text (.txt)</button>
+        <button class="btn" data-cmd="exportBackup"><svg class="ic"><use href="#i-shield"/></svg> WebWord backup (.webword.json)</button>
       </div>
     </div>
-
+    <div class="bs-panel" data-bs-panel="history">
+      <h2>Version history</h2><p class="bs-hint">Checkpoints are kept on this device (up to 24 per item). Restoring keeps the current version in history.</p>
+      <button class="btn" id="btnSnapshotNow"><svg class="ic"><use href="#i-history"/></svg> Create checkpoint now</button>
+      <div class="recent-list" id="historyList"></div>
+    </div>
     <div class="bs-panel" data-bs-panel="print">
-      <h2>Print</h2>
-      <p class="bs-hint">Print the document or save it as a PDF using your browser's print dialog.</p>
-      <div class="bs-buttons">
-        <button class="btn primary" data-cmd="print"><svg class="ic"><use href="#i-print"/></svg> Print…</button>
-      </div>
+      <h2>Print / PDF</h2><p class="bs-hint">Choose “Save as PDF” in the print dialog. Page breaks and margins are included.</p>
+      <button class="btn primary" data-cmd="print"><svg class="ic"><use href="#i-print"/></svg> Print…</button>
     </div>
-
     <div class="bs-panel" data-bs-panel="info">
-      <h2>Info</h2>
+      <h2>Storage &amp; offline</h2>
       <div class="info-grid">
-        <div class="info-item"><span class="info-key">File name</span><span class="info-val" id="infoName">Untitled Document</span></div>
-        <div class="info-item"><span class="info-key">Words</span><span class="info-val" id="infoWords">0</span></div>
-        <div class="info-item"><span class="info-key">Characters</span><span class="info-val" id="infoChars">0</span></div>
-        <div class="info-item"><span class="info-key">Pages</span><span class="info-val" id="infoPages">1</span></div>
-        <div class="info-item"><span class="info-key">Page size</span><span class="info-val" id="infoSize">Letter</span></div>
+        <div class="info-item"><span class="info-key">Library engine</span><span class="info-val" id="infoStorageMode">IndexedDB</span></div>
+        <div class="info-item"><span class="info-key">Used / available</span><span class="info-val" id="infoStorageUsage">Checking…</span></div>
+        <div class="info-item"><span class="info-key">Persistent storage</span><span class="info-val" id="infoPersistent">Not requested</span></div>
+        <div class="info-item"><span class="info-key">Offline app files</span><span class="info-val" id="infoOffline">Checking…</span></div>
         <div class="info-item"><span class="info-key">Autosave</span><span class="info-val"><label class="switch"><input type="checkbox" id="autosaveChk" checked><span></span></label></span></div>
-        <div class="info-item"><span class="info-key">Offline</span><span class="info-val" id="infoOffline">Ready (installed files cached)</span></div>
+        <div class="info-item"><span class="info-key">Words / characters</span><span class="info-val"><span id="infoWords">0</span> / <span id="infoChars">0</span></span></div>
+        <div class="info-item"><span class="info-key">Page estimate</span><span class="info-val" id="infoPages">1</span></div>
       </div>
-      <button class="btn" id="btnInstall2" style="display:none">Install this app</button>
+      <div class="bs-buttons horizontal">
+        <button class="btn" id="btnProtectStorage"><svg class="ic"><use href="#i-shield"/></svg> Protect offline storage</button>
+        <button class="btn" id="btnInstall2"><svg class="ic"><use href="#i-install"/></svg> Install app</button>
+        <button class="btn" id="btnVerifyOffline"><svg class="ic"><use href="#i-check"/></svg> Verify offline files</button>
+      </div>
+      <p class="bs-hint">Browser storage can still be cleared by the device owner or browser. “Persistent” reduces automatic eviction; it is not a backup. Keep exported copies of important work.</p>
     </div>
-
     <div class="bs-panel" data-bs-panel="about">
-      <h2>About WebWord</h2>
-      <p class="bs-hint">A free Microsoft Word–style word processor that runs entirely in your browser. Works fully offline, and your documents stay on your device.</p>
+      <h2>WebWord 2</h2><p class="bs-hint">A local-first document editor and code studio. No account, no server, no document uploads.</p>
       <ul class="feature-list">
-        <li>Rich text: fonts, sizes, colors, highlights, styles, alignment, lists</li>
-        <li>Insert tables, pictures, links, page breaks, symbols</li>
-        <li>Open &amp; save real <strong>.docx</strong> files (also HTML / TXT / PDF)</li>
-        <li>Find &amp; replace, word count, read aloud, undo / redo</li>
-        <li>Autosave to your device + offline install (PWA)</li>
+        <li>Rich text, tables, pictures, footnotes, comments, contents, headers/footers</li>
+        <li>Standards-based DOCX export; HTML, Markdown, text and JSON backups</li>
+        <li>On-device library, autosave, checkpoints and version restore</li>
+        <li>Offline code editor with syntax highlighting, autocomplete and sandboxed preview</li>
+        <li>Mobile flow, dark interface, focus mode, command palette and writing goals</li>
       </ul>
-      <p class="bs-hint">Version 1.0</p>
+      <p class="bs-hint">Compatibility note: complex Word features (tracked changes, advanced equations, text boxes, multi-column layouts and exact pagination) may change on import. Always keep the original file.</p>
+      <p class="bs-hint">Version 2.0 · <span id="aboutBuild">local</span></p>
     </div>
   </div>
 </div>
 
-<!-- ============ MINI TOOLBAR ============ -->
+<!-- Floating toolbars -->
 <div class="mini-bar" id="miniBar" hidden>
   <button class="rb" data-cmd="bold" title="Bold"><svg class="ic"><use href="#i-bold"/></svg></button>
   <button class="rb" data-cmd="italic" title="Italic"><svg class="ic"><use href="#i-italic"/></svg></button>
@@ -426,137 +408,128 @@
   <button class="rb color-btn" data-pop="popColorFg" title="Font color"><svg class="ic"><use href="#i-color"/></svg><span class="bar" style="background:#c00000"></span></button>
   <button class="rb color-btn" data-pop="popColorBg" title="Highlight"><svg class="ic"><use href="#i-highlight"/></svg><span class="bar" style="background:#ffff00"></span></button>
 </div>
-
-<!-- ============ TABLE TOOLBAR ============ -->
 <div class="table-bar" id="tableBar" hidden>
-  <button class="tb-mini" id="tbRowAbove" title="Insert row above">+ Row ↑</button>
-  <button class="tb-mini" id="tbRowBelow" title="Insert row below">+ Row ↓</button>
-  <button class="tb-mini" id="tbColLeft" title="Insert column left">+ Col ←</button>
-  <button class="tb-mini" id="tbColRight" title="Insert column right">+ Col →</button>
-  <button class="tb-mini" id="tbDelRow" title="Delete row">Del Row</button>
-  <button class="tb-mini" id="tbDelCol" title="Delete column">Del Col</button>
-  <button class="tb-mini" id="tbMerge" title="Merge with cell to the right / below">Merge</button>
-  <button class="tb-mini" id="tbSplit" title="Split merged cell">Split</button>
-  <button class="tb-mini" id="tbHeader" title="Toggle header row">Header Row</button>
-  <button class="tb-mini" id="tbDelTable" title="Delete table">Delete Table</button>
+  <button class="tb-mini" id="tbRowAbove">+ Row ↑</button><button class="tb-mini" id="tbRowBelow">+ Row ↓</button>
+  <button class="tb-mini" id="tbColLeft">+ Col ←</button><button class="tb-mini" id="tbColRight">+ Col →</button>
+  <button class="tb-mini" id="tbDelRow">Del row</button><button class="tb-mini" id="tbDelCol">Del col</button>
+  <button class="tb-mini" id="tbMerge">Merge</button><button class="tb-mini" id="tbSplit">Split</button>
+  <button class="tb-mini" id="tbHeader">Header row</button><button class="tb-mini" id="tbDelTable">Delete table</button>
 </div>
 
-<!-- ============ POPOVERS ============ -->
-<div class="popover" id="popTable" hidden>
-  <div class="pop-table-head" id="popTableLabel">Insert Table</div>
-  <div class="pop-table-grid" id="popTableGrid"></div>
-</div>
+<!-- Popovers -->
+<div class="popover" id="popTable" hidden><div class="pop-table-head" id="popTableLabel">Insert table</div><div class="pop-table-grid" id="popTableGrid"></div></div>
+<div class="popover" id="popColorFg" hidden><div class="pop-title">Font color</div><div class="swatch-grid" id="fgSwatches"></div><div class="pop-foot"><input type="color" id="fgCustom" value="#c00000" aria-label="Custom font color"><span>More colors</span></div></div>
+<div class="popover" id="popColorBg" hidden><div class="pop-title">Highlight</div><div class="swatch-grid" id="bgSwatches"></div><div class="pop-foot"><button class="btn small" id="bgNoColor">No color</button><input type="color" id="bgCustom" value="#ffff00" aria-label="Custom highlight"></div></div>
+<div class="popover" id="popPageColor" hidden><div class="pop-title">Page color</div><div class="swatch-grid" id="pageColorSwatches"></div><div class="pop-foot"><button class="btn small" id="pageNoColor">White</button><input type="color" id="pageCustom" value="#ffffff" aria-label="Custom page color"></div></div>
+<div class="popover" id="popCase" hidden><button class="pop-item" data-case="sentence">Sentence case</button><button class="pop-item" data-case="lower">lowercase</button><button class="pop-item" data-case="upper">UPPERCASE</button><button class="pop-item" data-case="capitalize">Capitalize Each Word</button><button class="pop-item" data-case="toggle">tOGGLE cASE</button></div>
+<div class="popover" id="popSymbol" hidden><div class="pop-title">Insert symbol</div><div class="symbol-grid" id="symbolGrid"></div></div>
+<div class="popover" id="popLineSpacing" hidden><div class="pop-title">Line spacing</div><button class="pop-item" data-line="1">1.0</button><button class="pop-item" data-line="1.15">1.15</button><button class="pop-item" data-line="1.5">1.5</button><button class="pop-item" data-line="2">2.0</button><button class="pop-item" data-line="2.5">2.5</button><button class="pop-item" data-line="3">3.0</button></div>
 
-<div class="popover" id="popColorFg" hidden>
-  <div class="pop-title">Font color</div>
-  <div class="swatch-grid" id="fgSwatches"></div>
-  <div class="pop-foot"><input type="color" id="fgCustom" value="#c00000"> <span>More colors</span></div>
-</div>
-
-<div class="popover" id="popColorBg" hidden>
-  <div class="pop-title">Highlight color</div>
-  <div class="swatch-grid" id="bgSwatches"></div>
-  <div class="pop-foot"><button class="btn small" id="bgNoColor">No color</button> <input type="color" id="bgCustom" value="#ffff00"> <span>More colors</span></div>
-</div>
-
-<div class="popover" id="popPageColor" hidden>
-  <div class="pop-title">Page color</div>
-  <div class="swatch-grid" id="pageColorSwatches"></div>
-  <div class="pop-foot"><button class="btn small" id="pageNoColor">No color</button> <input type="color" id="pageCustom" value="#ffffff"></div>
-</div>
-
-<div class="popover" id="popCase" hidden>
-  <button class="pop-item" data-case="sentence">Sentence case.</button>
-  <button class="pop-item" data-case="lower">lowercase</button>
-  <button class="pop-item" data-case="upper">UPPERCASE</button>
-  <button class="pop-item" data-case="capitalize">Capitalize Each Word</button>
-  <button class="pop-item" data-case="toggle">tOGGLE cASE</button>
-</div>
-
-<div class="popover" id="popSymbol" hidden>
-  <div class="pop-title">Insert symbol</div>
-  <div class="symbol-grid" id="symbolGrid"></div>
-</div>
-
-<div class="popover" id="popLineSpacing" hidden>
-  <div class="pop-title">Line spacing</div>
-  <button class="pop-item" data-line="1">1.0</button>
-  <button class="pop-item" data-line="1.15">1.15</button>
-  <button class="pop-item" data-line="1.5">1.5</button>
-  <button class="pop-item" data-line="2">2.0</button>
-  <button class="pop-item" data-line="2.5">2.5</button>
-  <button class="pop-item" data-line="3">3.0</button>
-</div>
-
-<!-- ============ MODALS ============ -->
-<div class="modal-overlay" id="modalFind" hidden>
-  <div class="modal">
-    <div class="modal-head">Find and replace <button class="modal-x" data-close="modalFind"><svg class="ic"><use href="#i-close"/></svg></button></div>
-    <div class="modal-body">
-      <label class="fr-row">Find <input id="findInput" type="text" placeholder="Text to find"></label>
-      <label class="fr-row" id="replaceRow">Replace with <input id="replaceInput" type="text" placeholder="Replacement text"></label>
-      <label class="fr-opt"><input type="checkbox" id="findCaseChk"> Match case</label>
-      <div class="fr-status" id="findStatus"></div>
-      <div class="fr-buttons">
-        <button class="btn" id="btnFindNext">Find next</button>
-        <button class="btn" id="btnReplaceOne">Replace</button>
-        <button class="btn" id="btnReplaceAll">Replace all</button>
-        <button class="btn ghost" data-close="modalFind">Done</button>
-      </div>
-    </div>
+<!-- Modals -->
+<div class="modal-overlay" id="modalSaveAs" hidden><div class="modal">
+  <div class="modal-head">Save As <button class="modal-x" data-close="modalSaveAs" aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></button></div>
+  <div class="modal-body">
+    <label class="form-row">File name<input id="saveAsName" type="text" placeholder="My document"></label>
+    <label class="form-row">Format<select id="saveAsFormat"><option value="docx">Word document (.docx)</option><option value="html">Web page (.html)</option><option value="md">Markdown (.md)</option><option value="txt">Plain text (.txt)</option><option value="webword">WebWord backup (.webword.json)</option><option value="pdf">PDF (opens print dialog)</option><option value="library">Duplicate in local library</option></select></label>
+    <label class="fr-opt" id="nativePickerRow"><input type="checkbox" id="saveAsNative" checked> Use system save dialog when available</label>
+    <p class="bs-hint" id="saveAsHint">A copy is downloaded; your local library document stays unchanged.</p>
+    <div class="fr-buttons"><button class="btn primary" id="btnSaveAsOk">Save copy</button><button class="btn ghost" data-close="modalSaveAs">Cancel</button></div>
   </div>
-</div>
+</div></div>
 
-<div class="modal-overlay" id="modalWordCount" hidden>
-  <div class="modal">
-    <div class="modal-head">Word count <button class="modal-x" data-close="modalWordCount"><svg class="ic"><use href="#i-close"/></svg></button></div>
-    <div class="modal-body">
-      <table class="wc-table">
-        <tr><td>Words</td><td id="wcWords">0</td></tr>
-        <tr><td>Characters (no spaces)</td><td id="wcChars">0</td></tr>
-        <tr><td>Characters (with spaces)</td><td id="wcCharsSp">0</td></tr>
-        <tr><td>Paragraphs</td><td id="wcParas">0</td></tr>
-        <tr><td>Lines</td><td id="wcLines">0</td></tr>
-        <tr><td>Pages</td><td id="wcPages">1</td></tr>
-      </table>
-    </div>
+<div class="modal-overlay" id="modalFind" hidden><div class="modal">
+  <div class="modal-head">Find and replace <button class="modal-x" data-close="modalFind" aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></button></div>
+  <div class="modal-body">
+    <label class="form-row">Find<input id="findInput" type="text" placeholder="Text to find"></label>
+    <label class="form-row" id="replaceRow">Replace with<input id="replaceInput" type="text" placeholder="Replacement"></label>
+    <label class="fr-opt"><input type="checkbox" id="findCaseChk"> Match case</label>
+    <div class="fr-status" id="findStatus"></div>
+    <div class="fr-buttons"><button class="btn" id="btnFindNext">Find next</button><button class="btn" id="btnReplaceOne">Replace</button><button class="btn" id="btnReplaceAll">Replace all</button><button class="btn ghost" data-close="modalFind">Done</button></div>
   </div>
-</div>
+</div></div>
 
-<div class="modal-overlay" id="modalLink" hidden>
-  <div class="modal">
-    <div class="modal-head">Insert link <button class="modal-x" data-close="modalLink"><svg class="ic"><use href="#i-close"/></svg></button></div>
-    <div class="modal-body">
-      <label class="fr-row">Address <input id="linkUrlInput" type="text" placeholder="https://example.com"></label>
-      <div class="fr-buttons">
-        <button class="btn primary" id="btnLinkOk">Insert</button>
-        <button class="btn ghost" data-close="modalLink">Cancel</button>
-      </div>
-    </div>
+<div class="modal-overlay" id="modalWordCount" hidden><div class="modal">
+  <div class="modal-head">Writing stats <button class="modal-x" data-close="modalWordCount" aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></button></div>
+  <div class="modal-body">
+    <table class="wc-table"><tr><td>Words</td><td id="wcWords">0</td></tr><tr><td>Characters (no spaces)</td><td id="wcChars">0</td></tr><tr><td>Characters (with spaces)</td><td id="wcCharsSp">0</td></tr><tr><td>Paragraphs</td><td id="wcParas">0</td></tr><tr><td>Reading time</td><td id="wcReading">0 min</td></tr><tr><td>Page estimate</td><td id="wcPages">1</td></tr></table>
+    <label class="form-row">Word goal<input id="wordGoalInput" type="number" min="0" step="50" placeholder="e.g. 500"></label>
+    <div class="goal-progress"><div id="goalBar"></div></div><div class="fr-status" id="goalStatus"></div>
   </div>
-</div>
+</div></div>
 
-<div class="modal-overlay" id="modalConfirm" hidden>
-  <div class="modal">
-    <div class="modal-head">WebWord <button class="modal-x" data-close="modalConfirm"><svg class="ic"><use href="#i-close"/></svg></button></div>
-    <div class="modal-body">
-      <p id="confirmMsg" style="margin:0 0 16px;font-size:13.5px">Are you sure?</p>
-      <div class="fr-buttons">
-        <button class="btn primary" id="confirmOk">OK</button>
-        <button class="btn ghost" data-close="modalConfirm">Cancel</button>
-      </div>
-    </div>
-  </div>
-</div>
+<div class="modal-overlay" id="modalLink" hidden><div class="modal">
+  <div class="modal-head">Insert link <button class="modal-x" data-close="modalLink" aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></button></div>
+  <div class="modal-body"><label class="form-row">Text<input id="linkTextInput" type="text" placeholder="Link text"></label><label class="form-row">Address<input id="linkUrlInput" type="text" placeholder="https://example.com"></label><div class="fr-buttons"><button class="btn primary" id="btnLinkOk">Insert</button><button class="btn ghost" data-close="modalLink">Cancel</button></div></div>
+</div></div>
 
-<div class="toast" id="toast" hidden></div>
+<div class="modal-overlay" id="modalHeaderFooter" hidden><div class="modal">
+  <div class="modal-head">Header &amp; footer <button class="modal-x" data-close="modalHeaderFooter" aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></button></div>
+  <div class="modal-body"><p class="bs-hint">Included in DOCX export and shown above/below the page. Tokens: {page}, {pages}, {title}, {date}.</p><label class="form-row">Header<textarea id="headerInput" rows="2"></textarea></label><label class="form-row">Footer<textarea id="footerInput" rows="2" placeholder="Page {page} of {pages}"></textarea></label><div class="fr-buttons"><button class="btn primary" id="btnHeaderFooterOk">Apply</button><button class="btn ghost" data-close="modalHeaderFooter">Cancel</button></div></div>
+</div></div>
 
-<!-- ============ HIDDEN INPUTS ============ -->
-<input type="file" id="openInput" accept=".docx,.doc,.html,.htm,.txt,.md" hidden>
+<div class="modal-overlay" id="modalFootnote" hidden><div class="modal">
+  <div class="modal-head">Footnote <button class="modal-x" data-close="modalFootnote" aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></button></div>
+  <div class="modal-body"><label class="form-row">Note<textarea id="footnoteInput" rows="4" placeholder="Source or explanation…"></textarea></label><div class="fr-buttons"><button class="btn primary" id="btnFootnoteOk">Insert</button><button class="btn" id="btnFootnoteDelete" hidden>Remove</button><button class="btn ghost" data-close="modalFootnote">Cancel</button></div></div>
+</div></div>
+
+<div class="modal-overlay" id="modalComment" hidden><div class="modal">
+  <div class="modal-head">Comment <button class="modal-x" data-close="modalComment" aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></button></div>
+  <div class="modal-body"><label class="form-row">Author<input id="commentAuthor" type="text" placeholder="You"></label><label class="form-row">Comment<textarea id="commentInput" rows="4"></textarea></label><div class="fr-buttons"><button class="btn primary" id="btnCommentOk">Save comment</button><button class="btn" id="btnCommentDelete" hidden>Resolve / remove</button><button class="btn ghost" data-close="modalComment">Cancel</button></div></div>
+</div></div>
+
+<div class="modal-overlay" id="modalOutline" hidden><div class="modal modal-wide">
+  <div class="modal-head">Document outline <button class="modal-x" data-close="modalOutline" aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></button></div>
+  <div class="modal-body"><div class="outline-tabs"><button class="btn small active" data-outline-tab="headings">Headings</button><button class="btn small" data-outline-tab="notes">Footnotes</button><button class="btn small" data-outline-tab="comments">Comments</button></div><div id="outlineList" class="outline-list"></div></div>
+</div></div>
+
+<div class="modal-overlay" id="modalHistory" hidden><div class="modal modal-wide">
+  <div class="modal-head">Version history <button class="modal-x" data-close="modalHistory" aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></button></div>
+  <div class="modal-body"><div class="recent-list" id="historyModalList"></div></div>
+</div></div>
+
+<div class="modal-overlay" id="modalCommands" hidden><div class="modal">
+  <div class="modal-head">Commands <button class="modal-x" data-close="modalCommands" aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></button></div>
+  <div class="modal-body"><input id="commandSearch" type="search" placeholder="Type a command…" aria-label="Search commands"><div id="commandList" class="command-list"></div></div>
+</div></div>
+
+<div class="modal-overlay" id="modalCodeFile" hidden><div class="modal">
+  <div class="modal-head">New code file <button class="modal-x" data-close="modalCodeFile" aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></button></div>
+  <div class="modal-body"><label class="form-row">File name<input id="codeFileName" type="text" placeholder="app.js"></label><div class="fr-buttons"><button class="btn primary" id="btnCodeFileOk">Create</button><button class="btn ghost" data-close="modalCodeFile">Cancel</button></div></div>
+</div></div>
+
+<div class="modal-overlay" id="modalCodeProject" hidden><div class="modal">
+  <div class="modal-head">New code project <button class="modal-x" data-close="modalCodeProject" aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></button></div>
+  <div class="modal-body"><label class="form-row">Project name<input id="codeNewProjectName" type="text" value="Untitled project"></label><label class="form-row">Template<select id="codeTemplateSel"><option value="web">Web page (HTML/CSS/JS)</option><option value="js">JavaScript scratchpad</option><option value="python">Python notes (edit-only)</option><option value="markdown">Markdown notes</option></select></label><div class="fr-buttons"><button class="btn primary" id="btnCodeProjectOk">Create project</button><button class="btn ghost" data-close="modalCodeProject">Cancel</button></div></div>
+</div></div>
+
+<div class="modal-overlay" id="modalWarnings" hidden><div class="modal">
+  <div class="modal-head">Import notes <button class="modal-x" data-close="modalWarnings" aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></button></div>
+  <div class="modal-body"><p class="bs-hint">The file opened, but some content may need review. Keep the original.</p><ul id="warningsList" class="feature-list"></ul><div class="fr-buttons"><button class="btn primary" data-close="modalWarnings">Got it</button></div></div>
+</div></div>
+
+<div class="modal-overlay" id="modalInstall" hidden><div class="modal">
+  <div class="modal-head">Install WebWord <button class="modal-x" data-close="modalInstall" aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></button></div>
+  <div class="modal-body"><p class="bs-hint" id="installHelpText">Use your browser's install option.</p><ul class="feature-list"><li><strong>Android / Chrome:</strong> menu ⋮ → Install app or Add to Home screen.</li><li><strong>iPhone / iPad:</strong> Share → Add to Home Screen.</li><li><strong>Desktop Chrome / Edge:</strong> install icon in the address bar, or browser menu → Install WebWord.</li></ul><p class="bs-hint">Open the app once while online and wait for “Offline ready” before relying on it without internet.</p><div class="fr-buttons"><button class="btn primary" data-close="modalInstall">Done</button></div></div>
+</div></div>
+
+<div class="modal-overlay" id="modalConfirm" hidden><div class="modal">
+  <div class="modal-head">WebWord <button class="modal-x" data-close="modalConfirm" aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></button></div>
+  <div class="modal-body"><p id="confirmMsg">Are you sure?</p><div class="fr-buttons"><button class="btn primary" id="confirmOk">OK</button><button class="btn ghost" data-close="modalConfirm">Cancel</button></div></div>
+</div></div>
+
+<div class="toast" id="toast" hidden role="status"><span id="toastText"></span><button id="toastAction" class="btn small" hidden></button></div>
+<input type="file" id="openInput" accept=".docx,.html,.htm,.txt,.md,.markdown,.webword.json" hidden>
 <input type="file" id="imageInput" accept="image/*" hidden>
+<input type="file" id="codeImportInput" accept=".html,.htm,.css,.js,.mjs,.jsx,.ts,.tsx,.json,.md,.markdown,.py,.txt,.zip" multiple hidden>
 
 <script src="js/jszip.min.js"></script>
+<script src="js/vendor/docx.min.js"></script>
+<script src="js/vendor/marked.min.js"></script>
+<script src="js/vendor/code-editor.min.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/sanitize.js"></script>
 <script src="js/docx.js"></script>
+<script src="js/studio.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

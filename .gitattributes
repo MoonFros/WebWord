@@ -1,0 +1,6 @@
+# Generated bundles can contain significant whitespace inside template literals.
+# Keep them byte-for-byte as emitted by the build rather than applying source
+# whitespace fixups; their readable sources live in src/ and scripts/.
+js/vendor/*.min.js linguist-generated=true -whitespace
+sw.js linguist-generated=true
+package-lock.json linguist-generated=true
